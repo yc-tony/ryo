@@ -1,9 +1,9 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import './UnitSetup.css'
 
 const WEAPONS = {
   sword: { name: '劍', icon: '⚔️', type: 'melee', range: 2 },
-  bow: { name: '弓', icon: '🏹', type: 'ranged', range: 16, twoHandOnly: true },
+  bow: { name: '弓', icon: '🏹', type: 'ranged', range: 16 },
   shield: { name: '盾牌', icon: '🛡️', type: 'defense', range: 0 },
   staff: { name: '法杖', icon: '🔮', type: 'magic', range: 8 }
 }
@@ -12,10 +12,7 @@ function UnitSetup({ unit, onComplete, progress }) {
   const [hp, setHp] = useState(4)
   const [attack, setAttack] = useState(4)
   const [defense, setDefense] = useState(4)
-  const [mainHand, setMainHand] = useState(null)
-  const [offHand, setOffHand] = useState(null)
-  const [twoHandWeapon, setTwoHandWeapon] = useState(null)
-  const [useTwoHand, setUseTwoHand] = useState(false)
+  const [selectedWeapons, setSelectedWeapons] = useState([])
 
   const totalDice = 12
   const usedDice = hp + attack + defense
@@ -43,34 +40,11 @@ function UnitSetup({ unit, onComplete, progress }) {
     }
   }
 
-  const handleWeaponSelect = (weapon, hand) => {
-    if (WEAPONS[weapon].twoHandOnly) {
-      // 弓必須雙手使用
-      setMainHand(weapon)
-      setOffHand(null)
-      setTwoHandWeapon(weapon)
-      setUseTwoHand(true)
+  const handleWeaponToggle = (weaponKey) => {
+    if (selectedWeapons.includes(weaponKey)) {
+      setSelectedWeapons(selectedWeapons.filter(w => w !== weaponKey))
     } else {
-      if (hand === 'main') {
-        setMainHand(weapon)
-        if (offHand === null) {
-          setTwoHandWeapon(null)
-          setUseTwoHand(false)
-        }
-      } else if (hand === 'off') {
-        setOffHand(weapon)
-        setUseTwoHand(false)
-      }
-    }
-  }
-
-  const handleTwoHandToggle = (weapon) => {
-    if (twoHandWeapon === weapon) {
-      setTwoHandWeapon(null)
-      setUseTwoHand(false)
-    } else {
-      setTwoHandWeapon(weapon)
-      setUseTwoHand(true)
+      setSelectedWeapons([...selectedWeapons, weaponKey])
     }
   }
 
@@ -80,14 +54,8 @@ function UnitSetup({ unit, onComplete, progress }) {
       return
     }
 
-    if (!mainHand) {
-      alert('請至少選擇一件主手武器！')
-      return
-    }
-
-    // 如果有兩件武器但沒選擇雙手使用哪一件，提示用戶
-    if (mainHand && offHand && !twoHandWeapon && !WEAPONS[mainHand].twoHandOnly) {
-      alert('請選擇要雙手使用哪一件武器（或兩件都單手使用）')
+    if (selectedWeapons.length === 0) {
+      alert('請至少選擇一件武器！')
       return
     }
 
@@ -96,9 +64,9 @@ function UnitSetup({ unit, onComplete, progress }) {
       maxHp: hp,
       attack,
       defense,
-      mainHand,
-      offHand,
-      twoHandWeapon: useTwoHand ? twoHandWeapon : null
+      weapons: selectedWeapons, // 武器庫
+      currentWeapon: null, // 當前使用的武器（戰鬥時選擇）
+      weaponMode: null // 當前武器使用方式（單手/雙手）
     })
   }
 
@@ -175,105 +143,48 @@ function UnitSetup({ unit, onComplete, progress }) {
 
         {/* 武器選擇 */}
         <div className="weapons-section">
-          <h3>🗡️ 武器選擇</h3>
+          <h3>🗡️ 選擇武器（可複選，戰鬥時再決定使用哪一件）</h3>
           
-          <div className="weapon-selection">
-            <div className="hand-column">
-              <h4>主手</h4>
-              <div className="weapon-buttons">
-                {Object.entries(WEAPONS).map(([key, weapon]) => (
-                  <button
-                    key={key}
-                    className={`weapon-btn ${mainHand === key ? 'selected' : ''}`}
-                    onClick={() => handleWeaponSelect(key, 'main')}
-                  >
-                    <span className="weapon-icon">{weapon.icon}</span>
-                    <span className="weapon-name">{weapon.name}</span>
-                    {weapon.twoHandOnly && <span className="two-hand-label">雙手</span>}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {mainHand && !WEAPONS[mainHand]?.twoHandOnly && (
-              <div className="hand-column">
-                <h4>副手</h4>
-                <div className="weapon-buttons">
-                  {Object.entries(WEAPONS).filter(([k, w]) => !w.twoHandOnly).map(([key, weapon]) => (
-                    <button
-                      key={key}
-                      className={`weapon-btn ${offHand === key ? 'selected' : ''}`}
-                      onClick={() => handleWeaponSelect(key, 'off')}
-                      disabled={key === mainHand}
-                    >
-                      <span className="weapon-icon">{weapon.icon}</span>
-                      <span className="weapon-name">{weapon.name}</span>
-                    </button>
-                  ))}
-                  <button
-                    className={`weapon-btn ${offHand === null ? 'selected' : ''}`}
-                    onClick={() => setOffHand(null)}
-                  >
-                    <span className="weapon-icon">✋</span>
-                    <span className="weapon-name">空手</span>
-                  </button>
+          <div className="weapon-grid">
+            {Object.entries(WEAPONS).map(([key, weapon]) => (
+              <button
+                key={key}
+                className={`weapon-card ${selectedWeapons.includes(key) ? 'selected' : ''}`}
+                onClick={() => handleWeaponToggle(key)}
+              >
+                <div className="weapon-icon-large">{weapon.icon}</div>
+                <div className="weapon-name-large">{weapon.name}</div>
+                <div className="weapon-info">
+                  <div>攻擊距離：{weapon.range} 格</div>
+                  <div className="weapon-type">{
+                    weapon.type === 'melee' ? '近戰' :
+                    weapon.type === 'ranged' ? '遠程' :
+                    weapon.type === 'defense' ? '防禦' :
+                    '魔法'
+                  }</div>
                 </div>
-              </div>
-            )}
+                {selectedWeapons.includes(key) && (
+                  <div className="selected-badge">✓ 已選擇</div>
+                )}
+              </button>
+            ))}
           </div>
 
-          {/* 雙手武器選擇 */}
-          {mainHand && offHand && !WEAPONS[mainHand]?.twoHandOnly && (
-            <div className="two-hand-selection">
-              <h4>雙手使用（選擇一項）</h4>
-              <div className="two-hand-options">
-                <button
-                  className={`two-hand-btn ${!useTwoHand ? 'selected' : ''}`}
-                  onClick={() => {
-                    setUseTwoHand(false)
-                    setTwoHandWeapon(null)
-                  }}
-                >
-                  <span>兩件都單手使用</span>
-                </button>
-                <button
-                  className={`two-hand-btn ${twoHandWeapon === mainHand ? 'selected' : ''}`}
-                  onClick={() => handleTwoHandToggle(mainHand)}
-                >
-                  <span>{WEAPONS[mainHand].icon} 主手雙手使用</span>
-                </button>
-                <button
-                  className={`two-hand-btn ${twoHandWeapon === offHand ? 'selected' : ''}`}
-                  onClick={() => handleTwoHandToggle(offHand)}
-                >
-                  <span>{WEAPONS[offHand].icon} 副手雙手使用</span>
-                </button>
+          {/* 已選武器顯示 */}
+          <div className="selected-weapons-display">
+            <h4>已選擇的武器：</h4>
+            {selectedWeapons.length === 0 ? (
+              <p className="no-weapons">尚未選擇任何武器</p>
+            ) : (
+              <div className="weapons-list">
+                {selectedWeapons.map(key => (
+                  <div key={key} className="weapon-chip">
+                    {WEAPONS[key].icon} {WEAPONS[key].name}
+                  </div>
+                ))}
               </div>
-            </div>
-          )}
-
-          {/* 當前配置顯示 */}
-          <div className="current-config">
-            <h4>當前配置</h4>
-            <div className="config-display">
-              {mainHand && (
-                <div className="config-item">
-                  主手：{WEAPONS[mainHand].icon} {WEAPONS[mainHand].name}
-                  {twoHandWeapon === mainHand && <span className="badge">雙手</span>}
-                </div>
-              )}
-              {offHand && (
-                <div className="config-item">
-                  副手：{WEAPONS[offHand].icon} {WEAPONS[offHand].name}
-                  {twoHandWeapon === offHand && <span className="badge">雙手</span>}
-                </div>
-              )}
-              {WEAPONS[mainHand]?.twoHandOnly && (
-                <div className="config-item">
-                  （弓必須雙手使用）
-                </div>
-              )}
-            </div>
+            )}
+            <p className="help-text">💡 戰鬥時可以選擇用單手或雙手使用這些武器</p>
           </div>
         </div>
 
@@ -286,4 +197,3 @@ function UnitSetup({ unit, onComplete, progress }) {
 }
 
 export default UnitSetup
-

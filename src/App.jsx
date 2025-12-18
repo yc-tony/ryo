@@ -40,9 +40,9 @@ function App() {
           maxHp: 0,
           attack: 0,
           defense: 0,
-          mainHand: null,
-          offHand: null,
-          twoHandWeapon: null,
+          weapons: [], // 武器庫
+          currentWeapon: null, // 當前使用的武器
+          weaponMode: null, // 單手/雙手
           position: { x: p === 0 ? 2 : 18, y: 5 + i * 3 },
           alive: true
         })

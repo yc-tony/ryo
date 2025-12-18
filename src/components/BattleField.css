@@ -163,6 +163,18 @@
   margin-top: 2px;
 }
 
+.weapon-mode-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: 0.6rem;
+  font-weight: bold;
+}
+
 /* 動作面板 */
 .action-panel {
   background: white;
@@ -290,6 +302,216 @@
   }
 }
 
+/* 武器選擇面板 */
+.weapon-select-panel {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+}
+
+.weapon-select-panel h3 {
+  font-size: 1.3rem;
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.weapon-select-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.weapon-select-item {
+  background: #f8f9fa;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.3s;
+}
+
+.weapon-select-item:hover {
+  border-color: #667eea;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.2);
+}
+
+.weapon-select-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+
+.weapon-icon-large {
+  font-size: 2.5rem;
+}
+
+.weapon-name-large {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.weapon-mode-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mode-btn {
+  background: white;
+  border: 2px solid #667eea;
+  color: #667eea;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.mode-btn:hover {
+  background: #667eea;
+  color: white;
+  transform: scale(1.02);
+}
+
+/* 骰子動畫 */
+.dice-animation {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+  margin-bottom: 24px;
+  text-align: center;
+  animation: slideIn 0.5s;
+}
+
+.dice-animation h3 {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+.dice-container {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.dice {
+  width: 60px;
+  height: 60px;
+  background: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+  animation: diceRoll 0.5s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.dice.success {
+  color: #27ae60;
+  border: 3px solid #27ae60;
+}
+
+.dice.fail {
+  color: #e74c3c;
+  border: 3px solid #e74c3c;
+}
+
+@keyframes diceRoll {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(10deg) scale(1.1);
+  }
+  75% {
+    transform: rotate(-10deg) scale(1.1);
+  }
+}
+
+.dice-total {
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+}
+
+/* 當前武器顯示 */
+.current-weapon-display {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.weapon-mode-label {
+  background: rgba(255, 255, 255, 0.3);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+/* 戰鬥日誌 */
+.combat-log {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+}
+
+.combat-log h3 {
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.log-content {
+  max-height: 150px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.log-entry {
+  padding: 8px 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  display: flex;
+  gap: 12px;
+  font-size: 0.9rem;
+  animation: slideIn 0.3s;
+}
+
+.log-time {
+  color: #999;
+  font-size: 0.8rem;
+  min-width: 70px;
+}
+
+.log-message {
+  color: #333;
+  flex: 1;
+}
+
 @media (max-width: 768px) {
   .board {
     min-width: 400px;
@@ -305,6 +527,20 @@
 
   .action-panel {
     padding: 16px;
+  }
+
+  .weapon-select-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dice-container {
+    gap: 8px;
+  }
+
+  .dice {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
   }
 }
 
