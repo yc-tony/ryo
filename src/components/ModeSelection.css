@@ -1,0 +1,90 @@
+.mode-selection {
+  animation: fadeIn 0.5s;
+}
+
+.mode-card {
+  background: white;
+  border-radius: 24px;
+  padding: 48px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  max-width: 800px;
+  width: 100%;
+}
+
+.mode-card h2 {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.mode-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.mode-btn {
+  background: white;
+  border: 3px solid #e0e0e0;
+  border-radius: 16px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s;
+}
+
+.mode-btn:hover {
+  border-color: #667eea;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.2);
+}
+
+.mode-btn:active {
+  transform: translateY(-2px);
+}
+
+.mode-icon {
+  font-size: 3rem;
+}
+
+.mode-text {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.mode-desc {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+@media (max-width: 768px) {
+  .mode-card {
+    padding: 32px 24px;
+  }
+
+  .mode-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+  }
+
+  .mode-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .mode-btn {
+    padding: 24px;
+  }
+
+  .mode-icon {
+    font-size: 2.5rem;
+  }
+
+  .mode-text {
+    font-size: 1.2rem;
+  }
+}
+

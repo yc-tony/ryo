@@ -1,0 +1,310 @@
+.battle-field {
+  width: 100%;
+  max-width: 1400px;
+  animation: fadeIn 0.5s;
+}
+
+.battle-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.info-section {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.info-section h3 {
+  font-size: 1rem;
+  color: #777;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.current-player {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 8px;
+}
+
+.current-unit-name {
+  font-size: 1.1rem;
+  color: #555;
+}
+
+.phase-display {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.unit-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 1rem;
+  color: #333;
+}
+
+.unit-stats div {
+  padding: 6px 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+/* 棋盤 */
+.board-container {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+  overflow-x: auto;
+}
+
+.board {
+  display: grid;
+  gap: 2px;
+  background: #e0e0e0;
+  border: 3px solid #667eea;
+  border-radius: 8px;
+  padding: 2px;
+  min-width: 800px;
+  aspect-ratio: 20/15;
+}
+
+.board-cell {
+  background: #f5f5f5;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  cursor: pointer;
+  position: relative;
+}
+
+.board-cell:hover {
+  background: #e8e8e8;
+}
+
+.board-cell.movable {
+  background: #d4edda;
+  cursor: pointer;
+}
+
+.board-cell.movable:hover {
+  background: #b8dbc4;
+  transform: scale(1.05);
+}
+
+.board-cell.attackable {
+  background: #f8d7da;
+  cursor: pointer;
+}
+
+.board-cell.attackable:hover {
+  background: #f5c2c7;
+  transform: scale(1.05);
+}
+
+.board-cell.current-unit {
+  background: #fff3cd;
+  box-shadow: inset 0 0 0 3px #ffc107;
+}
+
+.board-cell.hovered {
+  outline: 2px solid #667eea;
+  outline-offset: -2px;
+  z-index: 10;
+}
+
+/* 棋子 */
+.unit-piece {
+  width: 90%;
+  height: 90%;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s;
+}
+
+.unit-piece:hover {
+  transform: scale(1.1);
+}
+
+.unit-piece.player1 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.unit-piece.player2 {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+}
+
+.unit-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.unit-hp {
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+
+/* 動作面板 */
+.action-panel {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+}
+
+.action-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.action-content p {
+  font-size: 1.1rem;
+  color: #555;
+  text-align: center;
+}
+
+.combat-info {
+  width: 100%;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.combat-info p {
+  margin: 8px 0;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-skip {
+  background: #95a5a6;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.btn-skip:hover {
+  background: #7f8c8d;
+  transform: translateY(-2px);
+}
+
+/* 圖例 */
+.legend {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  padding: 10px 16px;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.legend-color {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  border: 2px solid #ddd;
+}
+
+.legend-color.current {
+  background: #fff3cd;
+  border-color: #ffc107;
+}
+
+.legend-color.movable {
+  background: #d4edda;
+  border-color: #28a745;
+}
+
+.legend-color.attackable {
+  background: #f8d7da;
+  border-color: #dc3545;
+}
+
+@media (max-width: 1200px) {
+  .battle-info {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .board {
+    min-width: 600px;
+  }
+
+  .unit-icon {
+    font-size: 1.2rem;
+  }
+
+  .unit-hp {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .board {
+    min-width: 400px;
+  }
+
+  .unit-icon {
+    font-size: 1rem;
+  }
+
+  .unit-hp {
+    font-size: 0.7rem;
+  }
+
+  .action-panel {
+    padding: 16px;
+  }
+}
+

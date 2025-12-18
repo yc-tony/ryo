@@ -1,0 +1,78 @@
+.game-over {
+  animation: fadeIn 0.8s;
+}
+
+.game-over-card {
+  background: white;
+  border-radius: 24px;
+  padding: 60px 48px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+}
+
+.trophy {
+  font-size: 6rem;
+  animation: pulse 2s infinite;
+  margin-bottom: 20px;
+}
+
+.game-over-card h2 {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 24px;
+}
+
+.winner-text {
+  font-size: 2.5rem;
+  font-weight: bold;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 24px;
+  animation: slideIn 0.6s;
+}
+
+.celebration {
+  font-size: 3rem;
+  margin-bottom: 32px;
+  animation: pulse 1.5s infinite;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 16px 40px;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+@media (max-width: 768px) {
+  .game-over-card {
+    padding: 40px 32px;
+  }
+
+  .trophy {
+    font-size: 4rem;
+  }
+
+  .winner-text {
+    font-size: 2rem;
+  }
+
+  .celebration {
+    font-size: 2rem;
+  }
+}
+
